@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD BOOMER — $BOOMER</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/5hCb0B2w/JDBOOMERFavicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --y:   #FFD400;
+            --r:   #CC2233;
+            --rh:  #FF3B30;
+            --bg:  #07091C;
+            --w:   #FFFFFF;
+            --pad: clamp(1.5rem, 5vw, 5rem);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--w);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* single canvas handles everything visual */
+        #flag-bg {
+            position: fixed; inset: 0; z-index: 0;
+            pointer-events: none; width: 100%; height: 100%;
+        }
+
+        /* grain */
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--y); border-radius: 2px; }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.85rem var(--pad);
+            background: rgba(6, 8, 24, 0.92);
+            backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(255,212,0,0.22);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.6rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem; letter-spacing: 4px;
+            color: var(--y); text-decoration: none;
+            text-shadow: 0 0 22px rgba(255,212,0,0.55), 0 0 45px rgba(255,212,0,0.2);
+        }
+        .nav-logo-img {
+            width: 30px; height: 30px; object-fit: contain; display: block;
+            filter: drop-shadow(0 0 8px rgba(255,212,0,0.65));
+        }
+        .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .nav-links a {
+            display: inline-flex; align-items: center; gap: 0.42rem;
+            padding: 0.52rem 1.05rem;
+            border-radius: 11px;
+            text-decoration: none; font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.88rem; text-transform: uppercase; letter-spacing: 1.5px;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        /* Twitter / X — gold squircle, icon only */
+        .lx {
+            padding: 0.54rem;
+            background: linear-gradient(150deg, #FFE84A 0%, #FFD400 55%, #D6A000 100%);
+            border: 2px solid rgba(0,0,0,0.72);
+            color: #0d0d0d;
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.55),
+                        inset 0 -1.5px 0 rgba(0,0,0,0.18),
+                        0 3px 10px rgba(0,0,0,0.4);
+        }
+        .lx:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.55),
+                        inset 0 -1.5px 0 rgba(0,0,0,0.18),
+                        0 7px 22px rgba(255,212,0,0.65);
+        }
+        /* Telegram — blue squircle, icon only */
+        .ltg {
+            padding: 0.54rem;
+            background: linear-gradient(150deg, #65D6FC 0%, #2AABEE 55%, #1080C2 100%);
+            border: 2px solid rgba(0,0,0,0.68);
+            color: #fff;
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.45),
+                        inset 0 -1.5px 0 rgba(0,0,0,0.18),
+                        0 3px 10px rgba(0,0,0,0.4);
+        }
+        .ltg:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.45),
+                        inset 0 -1.5px 0 rgba(0,0,0,0.18),
+                        0 7px 22px rgba(42,171,238,0.65);
+        }
+        /* Pump.fun — green squircle, icon only */
+        .lp {
+            padding: 0.54rem;
+            background: linear-gradient(150deg, #00FFB8 0%, #00E096 55%, #00A86E 100%);
+            border: 2px solid rgba(0,0,0,0.72);
+            color: #032b1a;
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5),
+                        inset 0 -1.5px 0 rgba(0,0,0,0.18),
+                        0 3px 10px rgba(0,0,0,0.4);
+        }
+        .lp:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5),
+                        0 7px 22px rgba(0,224,150,0.6);
+        }
+        /* DexScreener — dark squircle, icon only (brand: dark bg + green icon) */
+        .ld {
+            padding: 0.54rem;
+            background: linear-gradient(150deg, #242b3d 0%, #161c2c 55%, #0d1117 100%);
+            border: 2px solid rgba(0,0,0,0.88);
+            color: #41C784;
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.10),
+                        inset 0 -1.5px 0 rgba(0,0,0,0.35),
+                        0 3px 10px rgba(0,0,0,0.55);
+        }
+        .ld:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.10),
+                        0 7px 22px rgba(65,199,132,0.5);
+        }
+
+        /* ─── TICKER ─── */
+        .ticker {
+            position: fixed; top: 67px; left: 0; right: 0; z-index: 99;
+            background: var(--y); overflow: hidden; height: 32px;
+            display: flex; align-items: center;
+            border-bottom: 2px solid rgba(0,0,0,0.2);
+        }
+        .ticker-track {
+            display: flex; align-items: center;
+            white-space: nowrap;
+            animation: tick 32s linear infinite;
+        }
+        .ticker-track .item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.92rem; letter-spacing: 2.5px;
+            color: var(--bg); padding: 0 1.4rem;
+        }
+        .ticker-track .sep { color: rgba(0,0,0,0.3); font-size: 0.6rem; }
+        @keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+        /* ─── LAYOUT ─── */
+        .page { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); position: relative; z-index: 2; }
+
+        .rule {
+            width: 100%; height: 1px; position: relative; z-index: 2;
+            background: linear-gradient(to right, transparent, rgba(255,212,0,0.28), transparent);
+        }
+
+        .ch {
+            font-size: 0.63rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 5px;
+            color: var(--y); margin-bottom: 1.75rem;
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+        .ch::before { content: '★'; font-size: 0.5rem; }
+        .ch::after  { content: ''; flex: 1; max-width: 56px; height: 1px; background: rgba(255,212,0,0.4); }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 10rem var(--pad) 5rem;
+            position: relative; z-index: 2;
+        }
+
+        /* centre glow to lift content off the flag bg */
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse 70% 60% at 50% 52%,
+                rgba(6,9,36,0.78) 0%, transparent 70%);
+        }
+
+        .hero-icon {
+            width: 160px; display: block; margin-bottom: 1.4rem;
+            filter: drop-shadow(0 0 32px rgba(255,212,0,0.55));
+            position: relative; z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(5.5rem, 20vw, 16rem);
+            color: var(--w);
+            -webkit-text-stroke: clamp(3px, 0.35vw, 6px) #000;
+            paint-order: stroke fill;
+            text-shadow: 5px 5px 0 #000, -1px -1px 0 rgba(0,0,0,0.5);
+            letter-spacing: 2px; line-height: 0.85;
+            margin-bottom: 1.2rem; position: relative; z-index: 1;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2.2vw, 1.4rem);
+            color: rgba(255,255,255,0.7); font-weight: 500;
+            margin-bottom: 2.5rem; max-width: 500px; line-height: 1.5;
+            position: relative; z-index: 1;
+        }
+        .hero-sub strong { color: var(--y); }
+
+        .ca-box {
+            display: flex; align-items: stretch;
+            border: 2px solid rgba(0,0,0,0.55);
+            border-radius: 12px; overflow: hidden;
+            max-width: 420px; width: 100%;
+            position: relative; z-index: 1;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+            animation: ca-glow 3s ease-in-out infinite;
+        }
+        @keyframes ca-glow {
+            0%,100% { box-shadow: 0 0 18px rgba(255,212,0,0.1); }
+            50%      { box-shadow: 0 0 42px rgba(255,212,0,0.3); }
+        }
+        .ca-lbl {
+            padding: 0 1rem; display: flex; align-items: center;
+            font-weight: 700; font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 2px; color: var(--y);
+            border-right: 1px solid rgba(255,212,0,0.28);
+            background: rgba(255,212,0,0.07);
+        }
+        .ca-in {
+            flex: 1; padding: 0.85rem 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem; color: rgba(255,255,255,0.42);
+            background: transparent; border: none; outline: none;
+            cursor: pointer;
+        }
+        .ca-btn {
+            padding: 0 1.4rem;
+            background: linear-gradient(150deg, #FFE84A 0%, #FFD400 55%, #D6A000 100%);
+            color: #0d0d0d; border: none; cursor: pointer;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 700; font-size: 0.92rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), inset 0 -1.5px 0 rgba(0,0,0,0.12);
+            transition: filter 0.18s;
+        }
+        .ca-btn:hover { filter: brightness(1.08); }
+
+        .scroll-hint {
+            margin-top: 3.5rem; position: relative; z-index: 1;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .scroll-line { width: 1px; height: 52px; background: linear-gradient(var(--y), transparent); animation: spulse 2.2s ease-in-out infinite; }
+        @keyframes spulse { 0%,100%{opacity:.2} 50%{opacity:1} }
+
+        /* ─── SECTION TITLES ─── */
+        .big-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 8rem);
+            line-height: 0.9; letter-spacing: 2px; color: var(--w);
+        }
+        .big-title em  { color: var(--rh); font-style: normal; }
+        .big-title .ya { color: var(--y); font-style: normal; text-shadow: 0 0 38px rgba(255,212,0,0.3); }
+
+        /* ─── GALLERY ─── */
+        .curse { padding: 5rem 0; position: relative; z-index: 2; }
+        .curse-header { padding: 0 var(--pad); margin-bottom: 3rem; }
+
+        .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+        .gc { position: relative; overflow: hidden; }
+        .gc img {
+            width: 100%; height: clamp(240px, 38vw, 460px);
+            object-fit: cover; display: block;
+            filter: saturate(0.72) brightness(0.86);
+            transition: filter 0.5s, transform 0.6s;
+        }
+        .gc:hover img { filter: saturate(1.2) brightness(1.05); transform: scale(1.04); }
+        .gc-overlay {
+            position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(7,9,28,0.9) 0%, rgba(7,9,28,0.15) 50%, transparent 100%);
+            transition: opacity 0.4s; pointer-events: none;
+        }
+        .gc:hover .gc-overlay { opacity: 0.7; }
+        .gc-cap {
+            position: relative; z-index: 2;
+            padding: 1.2rem 1.5rem 1.4rem 1.6rem;
+            background: #070920;
+            border-top: 2px solid rgba(204,34,51,0.6);
+            box-shadow: inset 4px 0 0 var(--r);
+        }
+        .gc-tag {
+            display: block; font-size: 0.63rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 4px;
+            color: #FF6060; margin-bottom: 0.6rem;
+        }
+        .gc-txt {
+            font-size: 1.08rem; font-weight: 700; color: #FFFFFF;
+            line-height: 1.45; letter-spacing: 0.015em;
+        }
+
+        /* ─── FLAG BREAK ─── */
+        .flag-break {
+            padding: 3.5rem var(--pad); position: relative; z-index: 2;
+            display: flex; align-items: center; gap: 3rem;
+        }
+        .mini-flag {
+            flex-shrink: 0;
+            width: clamp(60px, 8vw, 96px); height: clamp(38px, 5.3vw, 64px);
+            position: relative; border-radius: 2px; overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+        }
+        .mini-flag .mf-stripes {
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(195,28,48,0.95) 0px, rgba(195,28,48,0.95) 15%,
+                rgba(255,255,255,0.92) 15%, rgba(255,255,255,0.92) 30%
+            );
+        }
+        .mini-flag .mf-canton {
+            position: absolute; left: 0; top: 0;
+            width: 44%; height: 55%;
+            background: rgba(10,18,65,0.92);
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            align-items: center; justify-items: center;
+            padding: 2px;
+        }
+        .mini-flag .mf-canton span { font-size: clamp(4px, 0.6vw, 7px); color: rgba(255,212,0,0.95); line-height: 1; }
+        .flag-break-text { flex: 1; }
+        .break-quote {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.2rem, 8.5vw, 9rem);
+            letter-spacing: 2px; line-height: 0.85;
+            color: rgba(255,255,255,0.92);
+        }
+        .break-quote span { color: var(--y); text-shadow: 0 0 32px rgba(255,212,0,0.45); }
+        .break-body {
+            font-size: 0.96rem; color: rgba(255,255,255,0.58);
+            line-height: 1.9; margin-top: 1.4rem; max-width: 440px;
+        }
+        .break-body strong { color: rgba(255,255,255,0.88); font-weight: 600; }
+        .stars-row { display: flex; align-items: center; gap: 1rem; margin-top: 1.8rem; }
+        .stars-row .star-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            letter-spacing: 1rem; color: rgba(255,212,0,0.32);
+        }
+        .stars-row .sbar {
+            flex: 1; height: 10px; border-radius: 2px;
+            background: repeating-linear-gradient(
+                to right,
+                rgba(195,28,48,0.32) 0px, rgba(195,28,48,0.32) 10px,
+                rgba(255,255,255,0.07) 10px, rgba(255,255,255,0.07) 20px
+            );
+        }
+
+        /* ─── MEMES ─── */
+        .wtp-wrap { position: relative; overflow: hidden; margin-bottom: -3rem; pointer-events: none; z-index: 2; }
+        .wtp-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 13vw, 12rem);
+            color: rgba(255,212,0,0.045);
+            letter-spacing: 6px; text-align: center; line-height: 0.85;
+            white-space: nowrap; overflow: hidden; user-select: none;
+        }
+
+        .memes { padding: 3rem 0 5rem; position: relative; z-index: 2; }
+        .memes-header {
+            padding: 0 var(--pad); margin-bottom: 2.5rem;
+            display: flex; align-items: flex-end; justify-content: space-between;
+            flex-wrap: wrap; gap: 1.5rem;
+        }
+        .memes-cta-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.82rem 2rem;
+            background: linear-gradient(150deg, #FFE84A 0%, #FFD400 55%, #D6A000 100%);
+            color: #0d0d0d;
+            border: 2px solid rgba(0,0,0,0.72);
+            text-decoration: none; font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;
+            border-radius: 13px;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.5),
+                        inset 0 -2px 0 rgba(0,0,0,0.15),
+                        0 4px 14px rgba(255,212,0,0.35);
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .memes-cta-link:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.5),
+                        0 8px 28px rgba(255,212,0,0.55);
+        }
+
+        .meme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+        .mc { overflow: hidden; cursor: pointer; position: relative; }
+        .mc img {
+            width: 100%; height: clamp(200px, 26vw, 340px);
+            object-fit: cover; display: block;
+            filter: saturate(0.72) brightness(0.83);
+            transition: filter 0.4s, transform 0.5s;
+        }
+        .mc:hover img { filter: saturate(1.25) brightness(1.08); transform: scale(1.05); }
+        .mc-hover {
+            position: absolute; inset: 0; background: rgba(0,0,0,0);
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 0.55rem;
+            transition: background 0.3s;
+        }
+        .mc:hover .mc-hover { background: rgba(0,0,0,0.52); }
+        .mc-share-icon {
+            width: 50px; height: 50px; border-radius: 13px;
+            background: linear-gradient(150deg, #FFE84A 0%, #FFD400 55%, #D6A000 100%);
+            border: 2px solid rgba(0,0,0,0.72);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.5), 0 4px 14px rgba(0,0,0,0.5);
+            opacity: 0; transform: scale(0.75); transition: opacity 0.28s, transform 0.28s;
+        }
+        .mc:hover .mc-share-icon { opacity: 1; transform: scale(1); }
+        .mc-share-lbl {
+            font-family: 'Bebas Neue', sans-serif; font-size: 0.88rem; letter-spacing: 2.5px;
+            color: #fff; opacity: 0; transition: opacity 0.28s;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+        }
+        .mc:hover .mc-share-lbl { opacity: 1; }
+
+        /* ─── HOW TO BUY ─── */
+        .htb { padding: 5rem var(--pad); position: relative; z-index: 2; }
+        .htb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+        .step {
+            background: linear-gradient(145deg, rgba(255,220,0,0.10) 0%, rgba(255,200,0,0.04) 100%);
+            border: 1px solid rgba(255,212,0,0.22);
+            border-radius: 14px;
+            padding: 2rem 1.6rem 1.8rem;
+            position: relative; overflow: hidden;
+            transition: border-color 0.22s, background 0.22s, box-shadow 0.22s, transform 0.22s;
+        }
+        .step:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,212,0,0.42);
+            background: linear-gradient(145deg, rgba(255,220,0,0.15) 0%, rgba(255,200,0,0.07) 100%);
+            box-shadow: 0 12px 32px rgba(255,212,0,0.14);
+        }
+        .step-n {
+            position: absolute; top: 1.1rem; right: 1.2rem;
+            font-family: 'Bebas Neue', sans-serif; font-size: 0.78rem; letter-spacing: 2px;
+            color: rgba(255,212,0,0.35); background: rgba(255,212,0,0.07);
+            border: 1px solid rgba(255,212,0,0.15); border-radius: 5px; padding: 0.08rem 0.38rem;
+        }
+        .step-title { font-weight: 700; font-size: 1rem; color: var(--w); margin-bottom: 0.55rem; }
+        .step-desc { font-size: 0.84rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+        .step-desc strong { color: rgba(255,255,255,0.82); font-weight: 700; }
+        .step-link {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            margin-top: 1.3rem; font-size: 0.7rem; font-weight: 700;
+            color: rgba(255,212,0,0.5); text-decoration: none;
+            text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.2s;
+        }
+        .step-link:hover { color: var(--y); }
+        .step-link svg { transition: transform 0.2s; }
+        .step-link:hover svg { transform: translateX(3px); }
+
+        /* ─── TOKENOMICS ─── */
+        .tknm { padding: 0 var(--pad) 5rem; position: relative; z-index: 2; }
+        .tknm-row { margin-top: 3rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+        .tstat {
+            background: linear-gradient(145deg, rgba(255,220,0,0.10) 0%, rgba(255,200,0,0.04) 100%);
+            border: 1px solid rgba(255,212,0,0.22);
+            border-radius: 14px;
+            padding: 1.6rem 1.4rem 1.5rem;
+            position: relative; overflow: hidden; display: flex; flex-direction: column;
+            transition: border-color 0.22s, background 0.22s, box-shadow 0.22s, transform 0.22s;
+        }
+        .tstat:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,212,0,0.42);
+            background: linear-gradient(145deg, rgba(255,220,0,0.15) 0%, rgba(255,200,0,0.07) 100%);
+            box-shadow: 0 10px 28px rgba(255,212,0,0.14);
+        }
+        .ts-lbl { font-size: 0.57rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,212,0,0.5); margin-bottom: 0.65rem; }
+        .ts-val { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--y); letter-spacing: 1px; line-height: 1; }
+        .ts-val.sm { font-size: 1.35rem; }
+        .ts-note { display: block; margin-top: 0.5rem; font-size: 0.7rem; color: rgba(255,255,255,0.45); line-height: 1.55; }
+        .ts-note.red { color: rgba(255,212,0,0.65); font-weight: 600; }
+
+        /* ─── FAQ ─── */
+        .faq { padding: 0 var(--pad) 6rem; position: relative; z-index: 2; }
+        .faq-list { margin-top: 3rem; border-top: 1px solid rgba(255,212,0,0.16); }
+        .fi { border-bottom: 1px solid rgba(255,212,0,0.09); }
+        .fq {
+            width: 100%; text-align: left; padding: 1.75rem 0;
+            background: none; border: none; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem); font-weight: 600;
+            color: rgba(255,255,255,0.82); transition: color 0.2s;
+        }
+        .fq:hover { color: var(--w); }
+        .fq.open  { color: var(--y); }
+        .fa-icon { width: 20px; height: 20px; flex-shrink: 0; border: 1px solid var(--y); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--y); transition: transform 0.35s; }
+        .fq.open .fa-icon { transform: rotate(45deg); }
+        .fa { max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.35s; padding: 0; }
+        .fa.open { max-height: 600px; padding: 0 0 1.75rem; }
+        .fa p { font-size: 0.92rem; color: rgba(255,255,255,0.72); line-height: 1.95; max-width: 700px; }
+        .fa p strong { color: rgba(255,59,48,0.85); font-style: italic; }
+
+        /* ─── FOOTER ─── */
+        footer { position: relative; z-index: 2; padding: 4rem var(--pad) 3rem; border-top: 1px solid rgba(255,212,0,0.16); }
+        .ft-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem; }
+        .ft-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 4px; color: var(--y); }
+        .ft-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .ft-links a {
+            padding: 0.5rem 1.1rem;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1.5px solid rgba(255,212,0,0.22);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.55);
+            text-decoration: none; font-size: 0.78rem; font-weight: 600;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, color 0.18s;
+        }
+        .ft-links a:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,212,0,0.6);
+            color: var(--y);
+            background: rgba(255,212,0,0.06);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 14px rgba(255,212,0,0.22);
+        }
+        .ft-disc { font-size: 0.73rem; color: rgba(255,255,255,0.2); line-height: 1.8; max-width: 700px; }
+        .ft-disc strong { color: rgba(255,255,255,0.32); }
+
+        /* ─── FLOATING BUY ─── */
+        .float-buy {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+            display: inline-flex; align-items: center; gap: 0.75rem;
+            padding: 0.82rem 1.5rem 0.82rem 1.1rem;
+            background: linear-gradient(150deg, #00FFB8 0%, #00E096 52%, #00A86E 100%);
+            color: #032b1a;
+            border-radius: 15px;
+            border: 2.5px solid rgba(0,0,0,0.78);
+            text-decoration: none;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.45),
+                        inset 0 -2px 0 rgba(0,0,0,0.12),
+                        0 6px 28px rgba(0,200,130,0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: fglow 2.5s ease-in-out infinite;
+        }
+        .float-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.45),
+                        0 14px 42px rgba(0,230,150,0.72);
+        }
+        @keyframes fglow {
+            0%,100% { box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -2px 0 rgba(0,0,0,0.12), 0 6px 28px rgba(0,200,130,0.4); }
+            50%      { box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 -2px 0 rgba(0,0,0,0.12), 0 8px 44px rgba(0,230,150,0.75); }
+        }
+        .float-buy-icon { width: 32px; height: 32px; object-fit: contain; display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.35)); flex-shrink: 0; }
+        .float-buy-inner { display: flex; flex-direction: column; gap: 2px; }
+        .float-buy-top { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 3px; line-height: 1; }
+        .float-buy-sub { font-family: 'Space Grotesk', sans-serif; font-size: 0.58rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.7; }
+
+        /* ─── REVEAL ─── */
+        .r { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
+        .r.v { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .meme-grid { grid-template-columns: repeat(2, 1fr); }
+            .htb-grid { grid-template-columns: repeat(2, 1fr); }
+            .tknm-row { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .gallery-strip { grid-template-columns: 1fr; }
+            .htb-grid { grid-template-columns: 1fr; }
+            .tknm-row { grid-template-columns: repeat(2, 1fr); }
+            nav { padding: 0.75rem 1rem; }
+            .nav-links { gap: 0.35rem; }
+            .nav-links a span { display: none; }
+            .float-buy { bottom: 1rem; right: 1rem; padding: 0.65rem 1.1rem 0.65rem 0.9rem; }
+            .float-buy-top { font-size: 0.9rem; letter-spacing: 2px; }
+            .float-buy-sub { display: none; }
+            .flag-break { flex-direction: column; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="flag-bg" aria-hidden="true"></canvas>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-logo">
+        <img src="https://i.ibb.co/5hCb0B2w/JDBOOMERFavicon.png" class="nav-logo-img" alt="">
+        $BOOMER
+    </a>
+    <div class="nav-links">
+        <a href="https://x.com/JDBoomerSol" target="_blank" rel="noopener" class="lx" title="Twitter / X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://t.me/JDBOOMERSol" target="_blank" rel="noopener" class="ltg" title="Telegram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="#" class="lp" title="Pump.fun">
+            <img src="https://i.ibb.co/WWLhfVrn/Pump-Fun-Isologo.png" alt="Pump.fun" width="20" height="20" style="display:block;object-fit:contain;">
+        </a>
+        <a href="#" class="ld" title="DexScreener">
+            <img src="https://i.ibb.co/q3jFzVf1/dexscreenerlogo.png" alt="DexScreener" width="20" height="20" style="display:block;object-fit:contain;">
+        </a>
+    </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span class="item">$BOOMER</span><span class="sep">★</span>
+        <span class="item">THE CURSE IS REAL</span><span class="sep">★</span>
+        <span class="item">SOLANA</span><span class="sep">★</span>
+        <span class="item">LP BURNT</span><span class="sep">★</span>
+        <span class="item">1,000,000,000 SUPPLY</span><span class="sep">★</span>
+        <span class="item">DEV 2% LOCKED</span><span class="sep">★</span>
+        <span class="item">BUY $BOOMER</span><span class="sep">★</span>
+        <span class="item">$BOOMER</span><span class="sep">★</span>
+        <span class="item">THE CURSE IS REAL</span><span class="sep">★</span>
+        <span class="item">SOLANA</span><span class="sep">★</span>
+        <span class="item">LP BURNT</span><span class="sep">★</span>
+        <span class="item">1,000,000,000 SUPPLY</span><span class="sep">★</span>
+        <span class="item">DEV 2% LOCKED</span><span class="sep">★</span>
+        <span class="item">BUY $BOOMER</span><span class="sep">★</span>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="https://i.ibb.co/5hCb0B2w/JDBOOMERFavicon.png" alt="JD Boomer" class="hero-icon">
+    <h1>JD BOOMER</h1>
+    <p class="hero-sub">JD Vance doesn't need luck —<br><strong>luck needs JD.</strong></p>
+    <div class="ca-box">
+        <span class="ca-lbl">CA</span>
+        <input class="ca-in" id="ca-in" type="text" value="53yJaV2Cos8VAjP65BTTxgUGNBWqAd5fFowS7c4Wpump" readonly>
+        <button class="ca-btn" onclick="copyCA()">Copy</button>
+    </div>
+    <div class="scroll-hint">
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- THE CURSE -->
+<div class="curse">
+    <div class="curse-header page r">
+        <p class="ch">The Curse</p>
+        <h2 class="big-title">Wherever JD goes,<br>things <em>fall apart.</em></h2>
+    </div>
+    <div class="gallery-strip">
+        <div class="gc r">
+            <img src="https://i.ibb.co/5gnB0SHD/JDBoomer-And-The-Pope-Horizontal.png" alt="JD Boomer and the Pope" loading="lazy">
+            <div class="gc-overlay"></div>
+            <div class="gc-cap"><span class="gc-tag">The Vatican</span><p class="gc-txt">He visited the Pope, the Pope died.</p></div>
+        </div>
+        <div class="gc r">
+            <img src="https://i.ibb.co/rG6zrMHv/JDBoomer-And-Orban.png" alt="JD Boomer and Orban" loading="lazy">
+            <div class="gc-overlay"></div>
+            <div class="gc-cap"><span class="gc-tag">Budapest</span><p class="gc-txt">He visited Hungary, the prime minister lost.</p></div>
+        </div>
+        <div class="gc r">
+            <img src="https://i.ibb.co/GvG0mTSg/JDBoomer-And-Iran.png" alt="JD Boomer in Pakistan" loading="lazy">
+            <div class="gc-overlay"></div>
+            <div class="gc-cap"><span class="gc-tag">Pakistan</span><p class="gc-txt">He went to negotiate in Pakistan, negotiations failed.</p></div>
+        </div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- FLAG BREAK -->
+<div class="flag-break page">
+    <div class="mini-flag r" aria-hidden="true">
+        <div class="mf-stripes"></div>
+        <div class="mf-canton">
+            <span>★</span><span>★</span><span>★</span>
+            <span>★</span><span>★</span><span>★</span>
+            <span>★</span><span>★</span><span>★</span>
+        </div>
+    </div>
+    <div class="flag-break-text">
+        <p class="ch r">The Pattern</p>
+        <p class="break-quote r">He doesn't<br><span>know why.</span></p>
+        <p class="break-body r">Every place he visits, <strong>something breaks.</strong><br>Every deal he touches <strong>falls apart.</strong></p>
+        <div class="stars-row r">
+            <div class="sbar"></div>
+            <span class="star-label">★ ★ ★</span>
+            <div class="sbar"></div>
+        </div>
+    </div>
+    <div class="mini-flag r" aria-hidden="true">
+        <div class="mf-stripes"></div>
+        <div class="mf-canton">
+            <span>★</span><span>★</span><span>★</span>
+            <span>★</span><span>★</span><span>★</span>
+            <span>★</span><span>★</span><span>★</span>
+        </div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- MEMES -->
+<div class="wtp-wrap" aria-hidden="true"><p class="wtp-text">WE THE BOOMERS</p></div>
+<div class="memes">
+    <div class="memes-header page r">
+        <div>
+            <h2 class="big-title" style="font-size:clamp(2.5rem,7vw,5.5rem);color:var(--w)">Meme<br><span class="ya">Gallery.</span></h2>
+        </div>
+        <a href="https://x.com/JDBoomerSol" target="_blank" rel="noopener" class="memes-cta-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Post with $BOOMER
+        </a>
+    </div>
+    <div class="meme-grid">
+        <div class="mc r" onclick="window.open('https://x.com/JDBoomerSol','_blank')">
+            <img src="https://i.ibb.co/vKXTTpn/JD-THINK.jpg" alt="JD Think" loading="lazy">
+            <div class="mc-hover">
+                <div class="mc-share-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0d0d0d"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+                <span class="mc-share-lbl">POST ON X</span>
+            </div>
+        </div>
+        <div class="mc r" onclick="window.open('https://x.com/JDBoomerSol','_blank')">
+            <img src="https://i.ibb.co/gM28Rr4Q/JDBADLUCGUY.jpg" alt="JD Bad Luck" loading="lazy">
+            <div class="mc-hover">
+                <div class="mc-share-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0d0d0d"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+                <span class="mc-share-lbl">POST ON X</span>
+            </div>
+        </div>
+        <div class="mc r" onclick="window.open('https://x.com/JDBoomerSol','_blank')">
+            <img src="https://i.ibb.co/XQMRFq1/JDDRAKE.jpg" alt="JD Drake" loading="lazy">
+            <div class="mc-hover">
+                <div class="mc-share-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0d0d0d"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+                <span class="mc-share-lbl">POST ON X</span>
+            </div>
+        </div>
+        <div class="mc r" onclick="window.open('https://x.com/JDBoomerSol','_blank')">
+            <img src="https://i.ibb.co/MWh36T7/JDFRIE.jpg" alt="JD Frie" loading="lazy">
+            <div class="mc-hover">
+                <div class="mc-share-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0d0d0d"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+                <span class="mc-share-lbl">POST ON X</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- HOW TO BUY -->
+<div class="htb page">
+    <p class="ch r">How To Buy</p>
+    <h2 class="big-title r" style="font-size:clamp(2.5rem,7vw,5.5rem);color:var(--w)">How To <span class="ya">Buy.</span></h2>
+    <div class="htb-grid">
+        <div class="step r">
+            <div class="step-n">01</div>
+            <div class="step-title">Get a Wallet</div>
+            <div class="step-desc">Download <strong>Phantom</strong> — the go-to Solana wallet. Install, create your account, and store your seed phrase safely.</div>
+            <a href="https://phantom.app" target="_blank" rel="noopener" class="step-link">Get Phantom <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="step r">
+            <div class="step-n">02</div>
+            <div class="step-title">Buy $SOL</div>
+            <div class="step-desc">Purchase <strong>Solana (SOL)</strong> on Coinbase, Binance, or any exchange. Send it to your Phantom wallet address.</div>
+            <a href="https://coinbase.com" target="_blank" rel="noopener" class="step-link">Buy SOL <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="step r">
+            <div class="step-n">03</div>
+            <div class="step-title">Swap for $BOOMER</div>
+            <div class="step-desc">Go to <strong>Pump.fun</strong> or Jupiter. Paste the $BOOMER contract, set slippage to 1–3%, and swap your SOL.</div>
+            <a href="#" class="step-link">Buy on Pump.fun <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div class="step r">
+            <div class="step-n">04</div>
+            <div class="step-title">Embrace the Curse</div>
+            <div class="step-desc">You are now a JD $BOOMER. Wherever you go, things may go wrong. <strong>You have been warned.</strong></div>
+        </div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- TOKENOMICS -->
+<div class="tknm page">
+    <p class="ch r" style="margin-top:5rem">Tokenomics</p>
+    <h2 class="big-title r" style="font-size:clamp(2.5rem,7vw,5.5rem);color:var(--w)">The <span class="ya">numbers.</span></h2>
+    <div class="tknm-row r">
+        <div class="tstat">
+            <div class="ts-lbl">Token Name</div>
+            <div class="ts-val" style="font-size:1.55rem">JD BOOMER</div>
+            <span class="ts-note">The man. The myth. The curse.</span>
+        </div>
+        <div class="tstat">
+            <div class="ts-lbl">Ticker</div>
+            <div class="ts-val">$BOOMER</div>
+            <span class="ts-note">Trade on Solana DEXs</span>
+        </div>
+        <div class="tstat">
+            <div class="ts-lbl">Total Supply</div>
+            <div class="ts-val sm">1,000,000,000</div>
+            <span class="ts-note">Fixed forever. No minting possible.</span>
+        </div>
+        <div class="tstat fire">
+            <div class="ts-lbl">Liquidity Pool</div>
+            <div class="ts-val">BURNT</div>
+            <span class="ts-note red">Cannot be rugged. Ever.</span>
+        </div>
+        <div class="tstat safe">
+            <div class="ts-lbl">Dev Wallet</div>
+            <div class="ts-val">2%</div>
+            <span class="ts-note">Locked until Jul '26. Community decides after.</span>
+        </div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- FAQ -->
+<div class="faq page">
+    <p class="ch r" style="margin-top:5rem">FAQ</p>
+    <h2 class="big-title r" style="font-size:clamp(2.5rem,7vw,5.5rem);color:var(--w)">Questions about<br>the <span class="ya">curse.</span></h2>
+    <div class="faq-list r">
+        <div class="fi">
+            <button class="fq" onclick="toggleFAQ(this)">What is $BOOMER?<span class="fa-icon">+</span></button>
+            <div class="fa"><p>$BOOMER is a meme coin built around JD VANCE, a man who doesn't understand what's going on… but somehow always ends up where things go wrong.</p></div>
+        </div>
+        <div class="fi">
+            <button class="fq" onclick="toggleFAQ(this)">What chain is $BOOMER on?<span class="fa-icon">+</span></button>
+            <div class="fa"><p>$BOOMER was deployed on SOLANA.</p></div>
+        </div>
+        <div class="fi">
+            <button class="fq" onclick="toggleFAQ(this)">What is the LORE behind $BOOMER?<span class="fa-icon">+</span></button>
+            <div class="fa"><p>He visited the Pope, the Pope died.<br>He visited Hungary, the prime minister lost.<br>He went to negotiate in Pakistan, negotiations failed.<br><br>He doesn't know why. He doesn't even realize it's happening.<br><br>But wherever JD Boomer goes… things don't end well.<br><br><strong>That's the curse.</strong></p></div>
+        </div>
+        <div class="fi">
+            <button class="fq" onclick="toggleFAQ(this)">Is $BOOMER associated with JD Vance?<span class="fa-icon">+</span></button>
+            <div class="fa"><p>No. $BOOMER is a fictional meme project and is not affiliated with JD Vance or any real political figure. Any resemblance is purely coincidental… probably.</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ft-top">
+        <div class="ft-logo">$BOOMER</div>
+        <div class="ft-links">
+            <a href="https://x.com/JDBoomerSol" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="https://t.me/JDBOOMERSol" target="_blank" rel="noopener">Telegram</a>
+            <a href="#">Pump.fun</a>
+            <a href="#">DexScreener</a>
+        </div>
+    </div>
+    <p class="ft-disc"><strong>$BOOMER is a meme coin created for entertainment purposes only.</strong> It has no intrinsic value, no utility, and no expectation of financial return. This project is not affiliated with any real individuals, organizations, or governments. Any resemblance to real events or people is purely coincidental.</p>
+</footer>
+
+<a href="#" class="float-buy">
+    <img src="https://i.ibb.co/5hCb0B2w/JDBOOMERFavicon.png" class="float-buy-icon" alt="">
+    <div class="float-buy-inner">
+        <span class="float-buy-top">BUY $BOOMER</span>
+        <span class="float-buy-sub">on pump.fun ↗</span>
+    </div>
+</a>
+
+<script>
+/* ─────────────────────────────────────────────────
+   BACKGROUND — single canvas draws the whole flag
+   ───────────────────────────────────────────────── */
+(function () {
+    const cvs = document.getElementById('flag-bg');
+    const ctx  = cvs.getContext('2d');
+    let W = 0, H = 0;
+
+    /* 5-point star path */
+    function star(cx, cy, r) {
+        const inn = r * 0.42, step = Math.PI / 5;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+            const a = i * step - Math.PI / 2;
+            const d = i % 2 === 0 ? r : inn;
+            i === 0 ? ctx.moveTo(cx + Math.cos(a)*d, cy + Math.sin(a)*d)
+                    : ctx.lineTo(cx + Math.cos(a)*d, cy + Math.sin(a)*d);
+        }
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    /* stable pseudo-random stars */
+    const FIELD_COUNT = 260;
+    const field = Array.from({ length: FIELD_COUNT }, (_, i) => {
+        const h1 = (i * 2654435761) >>> 0;
+        const h2 = (h1 * 2246822519) >>> 0;
+        const h3 = (h1 * 3266489917) >>> 0;
+        return {
+            nx:     h2 / 0xFFFFFFFF,
+            ny:     h3 / 0xFFFFFFFF,
+            r:      1.6 + (i % 9) * 1.1,             /* 1.6 – 10.4 px */
+            base:   0.12 + (i % 8) * 0.035,          /* 0.12 – 0.40 */
+            twinkle: i % 3 === 0,
+            phase:  (i * 173) % 628 / 100,
+        };
+    });
+
+    function resize() {
+        cvs.width  = W = window.innerWidth;
+        cvs.height = H = window.innerHeight;
+    }
+
+    function draw(ms) {
+        ctx.clearRect(0, 0, W, H);
+
+        /* ── 1. NAVY BASE ── */
+        ctx.fillStyle = '#07091C';
+        ctx.fillRect(0, 0, W, H);
+
+        /* ── 2. HORIZONTAL STRIPES (7 bands, full width) ── */
+        const sH = H / 7;
+        for (let i = 0; i < 7; i++) {
+            ctx.fillStyle = i % 2 === 0
+                ? 'rgba(168, 22, 40, 0.28)'        /* red stripe — increased */
+                : 'rgba(255, 255, 255, 0.055)';    /* white stripe — increased */
+            ctx.fillRect(0, i * sH, W, sH);
+        }
+
+        /* subtle edge glow on red stripes */
+        for (let i = 0; i < 7; i += 2) {
+            const sg = ctx.createLinearGradient(0, i * sH, 0, (i + 1) * sH);
+            sg.addColorStop(0,   'rgba(200,35,50,0.09)');
+            sg.addColorStop(0.5, 'rgba(200,35,50,0)');
+            sg.addColorStop(1,   'rgba(200,35,50,0.09)');
+            ctx.fillStyle = sg;
+            ctx.fillRect(0, i * sH, W, sH);
+        }
+
+        /* ── 3. CANTON (top-left navy rectangle) ── */
+        const cW = W * 0.38;
+        const cH = sH * 4;
+
+        /* ── 3b. LIGHT RAYS from canton center ── */
+        const rOX = cW * 0.45, rOY = cH * 0.45;
+        const rayCount = 16;
+        for (let i = 0; i < rayCount; i++) {
+            const angle = -Math.PI * 0.15 + (i / (rayCount - 1)) * Math.PI * 0.72;
+            const rayLen = Math.max(W, H) * 2.2;
+            const half = 0.032 + (i % 3) * 0.008;
+            const rg = ctx.createLinearGradient(rOX, rOY, rOX + Math.cos(angle) * rayLen, rOY + Math.sin(angle) * rayLen);
+            rg.addColorStop(0,    'rgba(255,212,0,0.055)');
+            rg.addColorStop(0.12, 'rgba(255,212,0,0.022)');
+            rg.addColorStop(0.5,  'rgba(255,212,0,0.008)');
+            rg.addColorStop(1,    'rgba(255,212,0,0)');
+            ctx.beginPath();
+            ctx.moveTo(rOX, rOY);
+            ctx.lineTo(rOX + Math.cos(angle - half) * rayLen, rOY + Math.sin(angle - half) * rayLen);
+            ctx.lineTo(rOX + Math.cos(angle + half) * rayLen, rOY + Math.sin(angle + half) * rayLen);
+            ctx.closePath();
+            ctx.fillStyle = rg;
+            ctx.fill();
+        }
+
+        /* slow horizontal light sweep across the whole flag */
+        const sweepX = -W * 0.25 + ((ms / 20000) % 1) * W * 1.55;
+        const swg = ctx.createLinearGradient(sweepX - W * 0.1, 0, sweepX + W * 0.1, 0);
+        swg.addColorStop(0,    'rgba(255,255,255,0)');
+        swg.addColorStop(0.45, 'rgba(255,255,255,0.014)');
+        swg.addColorStop(0.5,  'rgba(255,255,255,0.028)');
+        swg.addColorStop(0.55, 'rgba(255,255,255,0.014)');
+        swg.addColorStop(1,    'rgba(255,255,255,0)');
+        ctx.fillStyle = swg;
+        ctx.fillRect(0, 0, W, H);
+
+        /* gradient: deep navy, slightly lighter toward right */
+        const cg = ctx.createLinearGradient(0, 0, cW, 0);
+        cg.addColorStop(0,   'rgba(6, 11, 55, 0.92)');
+        cg.addColorStop(0.7, 'rgba(6, 11, 55, 0.82)');
+        cg.addColorStop(1,   'rgba(6, 11, 55, 0.60)');
+        ctx.fillStyle = cg;
+        ctx.fillRect(0, 0, cW, cH);
+
+        /* ── 4. STAR GRID IN CANTON ── */
+        /* 5 columns × 4 rows — staggered (odd rows offset right by half cell) */
+        const COLS = 5, ROWS = 4;
+        const cellW = cW / COLS;
+        const cellH = cH / ROWS;
+        const starR  = Math.min(cellW, cellH) * 0.18;   /* star fills ~36% of cell */
+
+        for (let row = 0; row < ROWS; row++) {
+            const offset = (row % 2) * (cellW * 0.5);
+            const cols   = row % 2 === 0 ? COLS : COLS - 1;   /* 5, 4, 5, 4 */
+            for (let col = 0; col < cols; col++) {
+                const sx = offset + col * cellW + cellW * 0.5;
+                const sy = row * cellH + cellH * 0.5;
+                ctx.fillStyle = 'rgba(255, 212, 0, 0.58)';
+                star(sx, sy, starR);
+            }
+        }
+
+        /* canton right-edge soft fade */
+        const fade = ctx.createLinearGradient(cW - cW * 0.18, 0, cW, 0);
+        fade.addColorStop(0, 'rgba(6,11,55,0)');
+        fade.addColorStop(1, 'rgba(7,9,28,0.55)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(cW - cW * 0.18, 0, cW * 0.18, cH);
+
+        /* ── 5. SCATTERED FIELD STARS (over the whole canvas) ── */
+        field.forEach(s => {
+            const op = s.twinkle
+                ? s.base * (0.35 + 0.65 * ((Math.sin(ms / 850 + s.phase) + 1) / 2))
+                : s.base;
+            ctx.fillStyle = `rgba(255,212,0,${op.toFixed(3)})`;
+            star(s.nx * W, s.ny * H, s.r);
+        });
+
+        /* ── 6. ATMOSPHERIC CENTER GLOW ── */
+        const pulseA = 0.028 + 0.014 * Math.sin(ms / 4000);
+        const atmos = ctx.createRadialGradient(W * 0.5, H * 0.42, 0, W * 0.5, H * 0.42, W * 0.48);
+        atmos.addColorStop(0,   `rgba(255,212,0,${pulseA.toFixed(3)})`);
+        atmos.addColorStop(0.45, 'rgba(168,22,40,0.018)');
+        atmos.addColorStop(1,    'rgba(0,0,0,0)');
+        ctx.fillStyle = atmos;
+        ctx.fillRect(0, 0, W, H);
+
+        /* ── 7. VIGNETTE ── */
+        const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.28)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
+    }
+
+    resize();
+    let raf;
+    function loop(ms) { draw(ms); raf = requestAnimationFrame(loop); }
+    loop(0);
+
+    let rt;
+    window.addEventListener('resize', () => {
+        clearTimeout(rt);
+        rt = setTimeout(() => { resize(); }, 120);
+    });
+})();
+
+/* ── CA copy ── */
+function copyCA() {
+    const inp = document.getElementById('ca-in');
+    const btn = document.querySelector('.ca-btn');
+    navigator.clipboard.writeText(inp.value).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+    }).catch(() => {
+        inp.select(); document.execCommand('copy');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+}
+
+/* ── FAQ ── */
+function toggleFAQ(btn) {
+    const ans  = btn.nextElementSibling;
+    const open = ans.classList.contains('open');
+    document.querySelectorAll('.fa').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.fq').forEach(q => q.classList.remove('open'));
+    if (!open) { ans.classList.add('open'); btn.classList.add('open'); }
+}
+
+/* ── Scroll reveal ── */
+const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('v'), i * 80);
+            obs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.08 });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
